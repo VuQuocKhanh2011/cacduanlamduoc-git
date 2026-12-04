@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="28" time="5.729" timestamp="2026-10-05T14:13:58.094002+07:00" hostname="DESKTOP-HR8G2K2"><testcase classname="tests.test_checkout" name="test_UT12_checkout_empty_cart" time="0.164" /><testcase classname="tests.test_checkout" name="test_UT13_checkout_valid_order" time="0.160" /><testcase classname="tests.test_checkout" name="test_IT06_checkout_reduces_stock_and_creates_order_items" time="0.161" /><testcase classname="tests.test_checkout" name="test_IT06_checkout_rejects_when_insufficient_stock" time="0.156" /><testcase classname="tests.test_login" name="test_UT06_login_valid_admin" time="0.288" /><testcase classname="tests.test_login" name="test_UT07_login_wrong_password" time="0.288" /><testcase classname="tests.test_login" name="test_IT01_login_history_recorded_on_success" time="0.286" /><testcase classname="tests.test_login" name="test_IT01_login_history_recorded_on_failure" time="0.288" /><testcase classname="tests.test_register" name="test_UT01_register_valid" time="0.288" /><testcase classname="tests.test_register" name="test_UT02_register_missing_fullname" time="0.157" /><testcase classname="tests.test_register" name="test_UT03_register_username_below_min_length" time="0.157" /><testcase classname="tests.test_register" name="test_UT04_register_password_below_min_length" time="0.159" /><testcase classname="tests.test_register" name="test_UT05_register_duplicate_username" time="0.309" /><testcase classname="tests.test_search_products" name="test_UT08_search_by_keyword" time="0.158" /><testcase classname="tests.test_search_products" name="test_IT03_shop_list_shows_only_active_products" time="0.157" /><testcase classname="tests.test_search_products" name="test_IT04_search_filter_by_price_range" time="0.157" /><testcase classname="tests.test_search_products" name="test_IT04_search_filter_by_category" time="0.158" /><testcase classname="tests.test_security_and_edge_cases" name="test_SEC01_customer_list_requires_admin" time="0.293"><failure message="AssertionError: LỖI BẢO MẬT: /api/customers trả về dữ liệu khách hàng (SĐT, email, địa chỉ) cho người gọi chưa đăng nhập / không có quyền.&#10;assert not True">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    def test_SEC01_customer_list_requires_admin(client):
+        """
+        SEC-01: Theo nghiệp vụ, chỉ Admin được xem danh sách khách hàng.
+        Thực tế: GET /api/customers không hề kiểm tra ai đang gọi -&gt; BẤT KỲ AI
+        (kể cả chưa đăng nhập) cũng gọi thẳng API này và lấy được toàn bộ
+        SĐT/địa chỉ/email của khách hàng.
+        """
+        client.post("/api/register", json={
+            "fullname": "Khách Bí Mật", "username": "khachbimat",
+            "password": "123456", "phone": "0909999999", "email": "bimat@example.com",
+        })
+        res = client.get("/api/customers")
+        body = res.get_json()
+        leaked = any(c["username"] == "khachbimat" for c in body)
+&gt;       assert not leaked, (
+            "LỖI BẢO MẬT: /api/customers trả về dữ liệu khách hàng (SĐT, email, "
+            "địa chỉ) cho người gọi chưa đăng nhập / không có quyền."
+        )
+E       AssertionError: LỖI BẢO MẬT: /api/customers trả về dữ liệu khách hàng (SĐT, email, địa chỉ) cho người gọi chưa đăng nhập / không có quyền.
+E       assert not True
+
+tests\test_security_and_edge_cases.py:27: AssertionError</failure></testcase><testcase classname="tests.test_security_and_edge_cases" name="test_SEC02_staff_list_requires_admin" time="0.156"><failure message="AssertionError: LỖI BẢO MẬT: /api/staff trả HTTP 200 và dữ liệu nhân viên cho request không có quyền admin (API hiện không chặn).&#10;assert 200 in (401, 403)&#10; +  where 200 = &lt;WrapperTestResponse streamed [200 OK]&gt;.status_code">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    def test_SEC02_staff_list_requires_admin(client):
+        """SEC-02: GET /api/staff không kiểm tra quyền -&gt; lộ danh sách nhân viên."""
+        res = client.get("/api/staff")
+&gt;       assert res.status_code in (401, 403), (
+            f"LỖI BẢO MẬT: /api/staff trả HTTP {res.status_code} và dữ liệu nhân "
+            f"viên cho request không có quyền admin (API hiện không chặn)."
+        )
+E       AssertionError: LỖI BẢO MẬT: /api/staff trả HTTP 200 và dữ liệu nhân viên cho request không có quyền admin (API hiện không chặn).
+E       assert 200 in (401, 403)
+E        +  where 200 = &lt;WrapperTestResponse streamed [200 OK]&gt;.status_code
+
+tests\test_security_and_edge_cases.py:36: AssertionError</failure></testcase><testcase classname="tests.test_security_and_edge_cases" name="test_SEC03_login_history_requires_admin" time="0.157"><failure message="AssertionError: LỖI BẢO MẬT: /api/login-history trả HTTP 200 và lộ IP/lịch sử đăng nhập của toàn hệ thống cho bất kỳ ai gọi tới.&#10;assert 200 in (401, 403)&#10; +  where 200 = &lt;WrapperTestResponse streamed [200 OK]&gt;.status_code">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    def test_SEC03_login_history_requires_admin(client):
+        """SEC-03: GET /api/login-history không kiểm tra quyền -&gt; lộ IP, lịch sử đăng nhập mọi tài khoản."""
+        res = client.get("/api/login-history")
+&gt;       assert res.status_code in (401, 403), (
+            f"LỖI BẢO MẬT: /api/login-history trả HTTP {res.status_code} và lộ "
+            f"IP/lịch sử đăng nhập của toàn hệ thống cho bất kỳ ai gọi tới."
+        )
+E       AssertionError: LỖI BẢO MẬT: /api/login-history trả HTTP 200 và lộ IP/lịch sử đăng nhập của toàn hệ thống cho bất kỳ ai gọi tới.
+E       assert 200 in (401, 403)
+E        +  where 200 = &lt;WrapperTestResponse streamed [200 OK]&gt;.status_code
+
+tests\test_security_and_edge_cases.py:45: AssertionError</failure></testcase><testcase classname="tests.test_security_and_edge_cases" name="test_SEC04_admin_username_in_body_is_not_real_authentication" time="0.288"><failure message="AssertionError: LỖI BẢO MẬT: tạo được tài khoản nhân viên chỉ bằng cách đoán đúng username admin, không cần mật khẩu admin (API không xác thực phiên đăng nhập thật, chỉ tin vào trường admin_username do client gửi lên).&#10;assert True is False">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    def test_SEC04_admin_username_in_body_is_not_real_authentication(client):
+        """
+        SEC-04: /api/admin/create-staff 'xác thực' admin chỉ bằng cách đọc
+        admin_username do CHÍNH CLIENT gửi lên trong JSON, rồi tra xem username
+        đó có role=admin không - không dùng session/token thật. Nghĩa là chỉ cần
+        BIẾT username của admin (vd: 'admin' - giá trị mặc định ai cũng đoán
+        được) là tạo được tài khoản nhân viên mới mà KHÔNG CẦN BIẾT MẬT KHẨU.
+        """
+        res = client.post("/api/admin/create-staff", json={
+            "admin_username": "admin",
+            "fullname": "Nhân viên giả mạo",
+            "username": "nhanviengia",
+            "password": "123456",
+        })
+        body = res.get_json()
+&gt;       assert body["success"] is False, (
+            "LỖI BẢO MẬT: tạo được tài khoản nhân viên chỉ bằng cách đoán đúng "
+            "username admin, không cần mật khẩu admin (API không xác thực phiên "
+            "đăng nhập thật, chỉ tin vào trường admin_username do client gửi lên)."
+        )
+E       AssertionError: LỖI BẢO MẬT: tạo được tài khoản nhân viên chỉ bằng cách đoán đúng username admin, không cần mật khẩu admin (API không xác thực phiên đăng nhập thật, chỉ tin vào trường admin_username do client gửi lên).
+E       assert True is False
+
+tests\test_security_and_edge_cases.py:66: AssertionError</failure></testcase><testcase classname="tests.test_security_and_edge_cases" name="test_EDGE01_warehouse_non_numeric_quantity_should_not_crash" time="0.155"><failure message="ValueError: could not convert string to float: 'abc'">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    def test_EDGE01_warehouse_non_numeric_quantity_should_not_crash(client):
+        """
+        EDGE-01: quantity gửi lên là chuỗi không phải số (vd: 'abc').
+        Kỳ vọng: trả success=False kèm message rõ ràng (HTTP 200).
+        Thực tế: float('abc') ném ValueError không được bắt -&gt; Flask trả lỗi
+        500 Internal Server Error, không phải JSON thân thiện.
+        """
+&gt;       res = client.post("/api/warehouse", json={
+            "product_id": 1, "action": "in", "quantity": "abc",
+        })
+
+tests\test_security_and_edge_cases.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\ACER\AppData\Local\Programs\Python\Python314\Lib\site-packages\werkzeug\test.py:1167: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\ACER\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\ACER\AppData\Local\Programs\Python\Python314\Lib\site-packages\werkzeug\test.py:1116: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\ACER\AppData\Local\Programs\Python\Python314\Lib\site-packages\werkzeug\test.py:988: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\ACER\AppData\Local\Programs\Python\Python314\Lib\site-packages\werkzeug\test.py:1264: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\ACER\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\ACER\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\ACER\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\ACER\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\ACER\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\ACER\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.post('/api/warehouse')
+    def warehouse_action():
+        data       = request.get_json(force=True)
+        product_id = int(data.get('product_id') or 0)
+        action     = (data.get('action') or '').strip()        # 'in' hoặc 'out'
+&gt;       quantity   = float(data.get('quantity') or 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: could not convert string to float: 'abc'
+
+app.py:752: ValueError</failure></testcase><testcase classname="tests.test_security_and_edge_cases" name="test_EDGE02_checkout_non_numeric_product_id_should_not_crash" time="0.157" /><testcase classname="tests.test_security_and_edge_cases" name="test_EDGE03_warehouse_negative_quantity_rejected" time="0.156" /><testcase classname="tests.test_warhouse" name="test_UT09_warehouse_import_valid" time="0.158" /><testcase classname="tests.test_warhouse" name="test_UT10_warehouse_import_exceeds_max_stock" time="0.156" /><testcase classname="tests.test_warhouse" name="test_UT11_warehouse_export_exceeds_current_stock" time="0.156" /><testcase classname="tests.test_warhouse" name="test_IT05_warehouse_log_records_old_and_new_stock" time="0.160" /></testsuite></testsuites>

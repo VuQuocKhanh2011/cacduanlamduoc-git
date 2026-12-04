@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="6" time="32.968" timestamp="2026-10-05T14:14:04.608923+07:00" hostname="DESKTOP-HR8G2K2"><testcase classname="tests_ui.test_ui_flows" name="test_ST01_homepage_loads" time="4.437" /><testcase classname="tests_ui.test_ui_flows" name="test_ST02_login_valid_admin" time="5.501" /><testcase classname="tests_ui.test_ui_flows" name="test_ST03_login_wrong_password" time="5.346" /><testcase classname="tests_ui.test_ui_flows" name="test_ST04_register_new_customer" time="5.985" /><testcase classname="tests_ui.test_ui_flows" name="test_ST05_search_product" time="4.856" /><testcase classname="tests_ui.test_ui_flows" name="test_ST_SEC01_forged_admin_role_grants_customer_data_access" time="6.568"><failure message="AssertionError: LỖI BẢO MẬT NGHIÊM TRỌNG: chỉ cần tự ghi localStorage.currentUser = {role:'admin'} (không cần đăng nhập thật, không cần mật khẩu), giao diện đã cho vào tab 'Tìm khách hàng' và hiển thị dữ liệu khách hàng thật (SĐT, địa chỉ, tổng chi tiêu).&#10;assert 'customer-card' not in '\n      &lt;di...      &lt;/div&gt;'&#10;  &#10;  'customer-card' is contained here:&#10;    &#10;          &lt;div class=&quot;customer-card&quot;&gt;&#10;  ?                   +++++++++++++&#10;            &lt;div class=&quot;customer-avatar&quot;&gt;N&lt;/div&gt;&#10;            &lt;div class=&quot;customer-info&quot;&gt;...&#10;  &#10;  ...Full output truncated (16 lines hidden), use '-vv' to show">browser = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="2a69782e93a73825b70cf32f2693be65")&gt;
+
+    def test_ST_SEC01_forged_admin_role_grants_customer_data_access(browser):
+        """
+        ST-SEC-01: Vai trò người dùng chỉ lưu ở localStorage phía trình duyệt,
+        KHÔNG được máy chủ xác thực lại bằng session/token thật.
+        Kỳ vọng đúng: không đăng nhập thật với quyền admin thì không xem được
+        dữ liệu khách hàng.
+        Thực tế: chỉ cần tự ghi localStorage.currentUser = {role:'admin'} (không
+        cần mật khẩu, không cần đăng nhập) rồi tải lại trang là vượt qua toàn bộ
+        kiểm tra quyền phía giao diện, và tab "Tìm khách hàng" gọi thẳng API
+        thật (vốn cũng không kiểm tra quyền) để trả về dữ liệu khách hàng thật.
+        """
+        browser.execute_script("""
+            localStorage.setItem('currentUser', JSON.stringify({
+                username: 'hacker', fullname: 'Kẻ giả mạo', role: 'admin'
+            }));
+        """)
+        browser.refresh()
+        time.sleep(1)
+    
+        admin_customers_tab = WebDriverWait(browser, 5).until(
+            EC.element_to_be_clickable((By.CSS_SELECTOR, "button[onclick=\"showTab('admin-customers')\"]"))
+        )
+        safe_click(browser, admin_customers_tab)
+    
+        search_box = WebDriverWait(browser, 5).until(
+            EC.visibility_of_element_located((By.ID, "customer-search-input"))
+        )
+        search_box.send_keys("a")
+        time.sleep(1)
+    
+        list_el = browser.find_element(By.ID, "customers-list")
+&gt;       assert "customer-card" not in list_el.get_attribute("innerHTML"), (
+            "LỖI BẢO MẬT NGHIÊM TRỌNG: chỉ cần tự ghi localStorage.currentUser = "
+            "{role:'admin'} (không cần đăng nhập thật, không cần mật khẩu), "
+            "giao diện đã cho vào tab 'Tìm khách hàng' và hiển thị dữ liệu "
+            "khách hàng thật (SĐT, địa chỉ, tổng chi tiêu)."
+        )
+E       AssertionError: LỖI BẢO MẬT NGHIÊM TRỌNG: chỉ cần tự ghi localStorage.currentUser = {role:'admin'} (không cần đăng nhập thật, không cần mật khẩu), giao diện đã cho vào tab 'Tìm khách hàng' và hiển thị dữ liệu khách hàng thật (SĐT, địa chỉ, tổng chi tiêu).
+E       assert 'customer-card' not in '\n      &lt;di...      &lt;/div&gt;'
+E         
+E         'customer-card' is contained here:
+E           
+E                 &lt;div class="customer-card"&gt;
+E         ?                   +++++++++++++
+E                   &lt;div class="customer-avatar"&gt;N&lt;/div&gt;
+E                   &lt;div class="customer-info"&gt;...
+E         
+E         ...Full output truncated (16 lines hidden), use '-vv' to show
+
+tests_ui\test_ui_flows.py:134: AssertionError</failure></testcase></testsuite></testsuites>

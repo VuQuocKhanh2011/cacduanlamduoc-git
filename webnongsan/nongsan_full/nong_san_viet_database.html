@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thực Phẩm Việt – Tươi Sạch Mỗi Ngày</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-deep: #1a3c1f;
+  --green-main: #2d6a35;
+  --green-light: #4caf50;
+  --green-pale: #e8f5e9;
+  --amber: #f59e0b;
+  --amber-light: #fef3c7;
+  --red: #ef4444;
+  --red-light: #fee2e2;
+  --cream: #faf7f2;
+  --brown: #6b4226;
+  --text-dark: #1a1a1a;
+  --text-mid: #4a4a4a;
+  --text-light: #888;
+  --border: #e0ddd6;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.14);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Be Vietnam Pro',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh}
+
+/* HEADER */
+header{background:var(--green-deep);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,0.2)}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff;display:flex;align-items:center;gap:10px}
+.logo span{font-size:1.8rem}
+nav{display:flex;gap:1.5rem;align-items:center}
+nav a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:.9rem;font-weight:500;transition:.2s}
+nav a:hover{color:#fff}
+.cart-btn{background:var(--amber);color:#fff;border:none;padding:.5rem 1.2rem;border-radius:50px;cursor:pointer;font-size:.9rem;font-weight:600;display:flex;align-items:center;gap:6px;font-family:'Be Vietnam Pro',sans-serif;transition:.2s}
+.cart-btn:hover{background:#d97706}
+.cart-count{background:#fff;color:var(--amber);border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--green-deep) 0%,var(--green-main) 60%,#3d8b3f 100%);padding:4rem 2rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero h1{font-family:'Playfair Display',serif;font-size:3rem;color:#fff;margin-bottom:.8rem;line-height:1.1}
+.hero p{color:rgba(255,255,255,0.75);font-size:1.1rem;max-width:520px;margin:0 auto 2rem}
+.feature-pills{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:.4rem 1rem;border-radius:50px;font-size:.8rem;backdrop-filter:blur(4px)}
+
+/* TABS */
+.tabs{
+  display:flex;
+  background:#fff;
+  border-bottom:2px solid var(--border);
+  padding:0 2rem 7px;
+  gap:0;
+  overflow-x:scroll;        /* hiện thanh cuộn ngang */
+  overflow-y:hidden;
+  white-space:nowrap;
+  max-width:100%;
+  scroll-behavior:smooth;
+  scrollbar-width:thin;     /* Firefox */
+  scrollbar-color:var(--green-main) var(--green-pale);
+}
+.tabs::-webkit-scrollbar{height:10px}
+.tabs::-webkit-scrollbar-track{background:var(--green-pale);border-radius:20px}
+.tabs::-webkit-scrollbar-thumb{background:var(--green-main);border-radius:20px;border:2px solid var(--green-pale)}
+.tabs::-webkit-scrollbar-thumb:hover{background:var(--green-deep)}
+.tab{flex:0 0 auto;padding:1rem 1.5rem;border:none;background:none;cursor:pointer;font-family:'Be Vietnam Pro',sans-serif;font-size:.95rem;font-weight:500;color:var(--text-mid);border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:.2s}
+.tab.active{color:var(--green-main);border-bottom-color:var(--green-main)}
+.tab:hover{color:var(--green-deep)}
+
+/* MAIN LAYOUT */
+.main{max-width:1300px;margin:0 auto;padding:2rem;display:grid;grid-template-columns:1fr 380px;gap:2rem}
+@media(max-width:900px){.main{grid-template-columns:1fr;padding:1rem}}
+
+/* SECTION */
+.section{display:none}
+.section.active{display:block}
+
+/* PRODUCT GRID */
+.search-bar{display:flex;gap:.8rem;margin-bottom:1.5rem}
+.search-bar input{flex:1;padding:.75rem 1.2rem;border:1.5px solid var(--border);border-radius:50px;font-size:.95rem;font-family:'Be Vietnam Pro',sans-serif;outline:none;transition:.2s}
+.search-bar input:focus{border-color:var(--green-light)}
+.filter-btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.filter-btn{padding:.4rem .9rem;border:1.5px solid var(--border);border-radius:50px;background:#fff;cursor:pointer;font-size:.82rem;font-family:'Be Vietnam Pro',sans-serif;color:var(--text-mid);transition:.2s}
+.filter-btn.active,.filter-btn:hover{background:var(--green-main);color:#fff;border-color:var(--green-main)}
+
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem}
+.product-card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1.5px solid var(--border);cursor:pointer;transition:.25s;position:relative}
+.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--green-light)}
+.product-card.selected{border-color:var(--green-main);box-shadow:0 0 0 3px rgba(45,106,53,0.2)}
+.prod-img{height:140px;background:#f0f7f0;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative}
+.prod-badge{position:absolute;top:8px;left:8px;background:var(--green-main);color:#fff;font-size:.7rem;font-weight:600;padding:.25rem .6rem;border-radius:50px}
+.prod-body{padding:.9rem}
+.prod-name{font-weight:600;font-size:.95rem;margin-bottom:.25rem;color:var(--text-dark)}
+.prod-cat{font-size:.78rem;color:var(--text-light);margin-bottom:.5rem}
+.prod-price{color:var(--green-main);font-weight:700;font-size:1.05rem}
+.prod-unit{font-size:.78rem;color:var(--text-light);font-weight:400}
+.prod-cals{font-size:.78rem;color:var(--amber);font-weight:500;margin-top:.3rem}
+.add-btn{width:100%;margin-top:.7rem;padding:.5rem;background:var(--green-pale);color:var(--green-deep);border:none;border-radius:8px;cursor:pointer;font-family:'Be Vietnam Pro',sans-serif;font-weight:600;font-size:.85rem;transition:.2s}
+.add-btn:hover{background:var(--green-main);color:#fff}
+
+/* RIGHT PANEL */
+.right-panel{display:flex;flex-direction:column;gap:1.5rem}
+
+/* CARD */
+.panel-card{background:#fff;border-radius:var(--radius);border:1.5px solid var(--border);overflow:hidden}
+.panel-header{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.6rem}
+.panel-header h3{font-size:1rem;font-weight:600;color:var(--green-deep)}
+.panel-icon{font-size:1.2rem}
+.panel-body{padding:1.25rem}
+
+/* BMI */
+.bmi-inputs{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem}
+.input-group{display:flex;flex-direction:column;gap:.3rem}
+.input-group label{font-size:.78rem;color:var(--text-mid);font-weight:500}
+.input-group input{padding:.6rem .9rem;border:1.5px solid var(--border);border-radius:8px;font-family:'Be Vietnam Pro',sans-serif;font-size:.9rem;outline:none;transition:.2s}
+.input-group input:focus{border-color:var(--green-light)}
+.bmi-result{background:var(--green-pale);border-radius:10px;padding:1rem;margin-top:.5rem;display:none}
+.bmi-number{font-size:2rem;font-weight:700;color:var(--green-deep);line-height:1}
+.bmi-label{font-size:.85rem;font-weight:600;margin-top:.2rem}
+.bmi-advice{font-size:.8rem;color:var(--text-mid);margin-top:.5rem;line-height:1.5}
+.diet-modes{display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap}
+.diet-mode{padding:.35rem .75rem;border-radius:50px;font-size:.78rem;font-weight:600;cursor:pointer;border:none;transition:.2s}
+.diet-maintain{background:#dbeafe;color:#1d4ed8}
+.diet-lose{background:#fee2e2;color:#dc2626}
+.diet-gain{background:#fef3c7;color:#d97706}
+.diet-mode.active{filter:brightness(.85);transform:scale(0.97)}
+.calorie-info{margin-top:.75rem;padding:.75rem;background:#f9f9f9;border-radius:8px;font-size:.82rem;color:var(--text-mid);line-height:1.6;display:none}
+
+/* CART */
+.cart-items{display:flex;flex-direction:column;gap:.6rem;max-height:300px;overflow-y:auto}
+.cart-item{display:flex;align-items:center;gap:.8rem;padding:.6rem;border:1px solid var(--border);border-radius:8px}
+.cart-item-emoji{font-size:1.6rem;width:36px;text-align:center}
+.cart-item-info{flex:1}
+.cart-item-name{font-weight:600;font-size:.88rem}
+.cart-item-price{font-size:.8rem;color:var(--green-main)}
+.qty-controls{display:flex;align-items:center;gap:.4rem}
+.qty-btn{width:24px;height:24px;border:1px solid var(--border);background:#fff;border-radius:50%;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;font-weight:700;transition:.15s}
+.qty-btn:hover{background:var(--green-main);color:#fff;border-color:var(--green-main)}
+.qty-num{font-weight:600;font-size:.88rem;min-width:20px;text-align:center}
+.cart-total{padding-top:.75rem;border-top:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;margin-top:.5rem}
+.cart-total-label{font-weight:600}
+.cart-total-price{font-size:1.2rem;font-weight:700;color:var(--green-main)}
+.checkout-btn{width:100%;padding:.8rem;background:var(--green-main);color:#fff;border:none;border-radius:10px;cursor:pointer;font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:1rem;margin-top:.75rem;transition:.2s}
+.checkout-btn:hover{background:var(--green-deep)}
+.empty-cart{text-align:center;padding:1.5rem;color:var(--text-light);font-size:.9rem}
+
+/* RECIPE AI */
+.recipe-section{margin-top:.5rem}
+.recipe-loading{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--text-mid);padding:.75rem}
+.recipe-loading::before{content:'';display:block;width:16px;height:16px;border:2px solid var(--green-light);border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.recipe-result{font-size:.83rem;line-height:1.7;color:var(--text-mid);padding:.5rem 0}
+.recipe-result h4{color:var(--green-deep);font-size:.9rem;margin:.8rem 0 .3rem}
+.recipe-result .good-combo{color:#16a34a;font-weight:500}
+.recipe-result .bad-combo{color:#dc2626;font-weight:500}
+.ai-badge{display:inline-flex;align-items:center;gap:.3rem;background:linear-gradient(90deg,#7c3aed,#2d6a35);color:#fff;font-size:.7rem;padding:.2rem .6rem;border-radius:50px;font-weight:600;margin-left:.5rem}
+
+/* WAREHOUSE */
+.warehouse-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.2rem}
+.wh-card{background:#fff;border-radius:var(--radius);border:1.5px solid var(--border);padding:1.25rem;transition:.2s}
+.wh-card:hover{box-shadow:var(--shadow)}
+.wh-item-name{font-weight:600;font-size:.95rem;display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem}
+.wh-stock{font-size:.8rem;color:var(--text-mid);margin:.4rem 0}
+.wh-controls{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.75rem}
+.wh-input-wrap{display:flex;flex-direction:column;gap:.25rem}
+.wh-label{font-size:.72rem;color:var(--text-mid);font-weight:500}
+.wh-input{padding:.5rem .75rem;border:1.5px solid var(--border);border-radius:8px;font-size:.85rem;font-family:'Be Vietnam Pro',sans-serif;outline:none;width:100%}
+.wh-btn{padding:.5rem;border:none;border-radius:8px;cursor:pointer;font-family:'Be Vietnam Pro',sans-serif;font-weight:600;font-size:.8rem;transition:.2s}
+.wh-in{background:var(--green-pale);color:var(--green-deep)}
+.wh-in:hover{background:var(--green-main);color:#fff}
+.wh-out{background:var(--red-light);color:var(--red)}
+.wh-out:hover{background:var(--red);color:#fff}
+.wh-alert{margin-top:.6rem;padding:.5rem .75rem;border-radius:8px;font-size:.78rem;font-weight:600;display:none}
+.wh-alert.ok{background:#dcfce7;color:#15803d}
+.wh-alert.warn{background:var(--red-light);color:var(--red)}
+.wh-alert.surplus{background:var(--amber-light);color:#92400e}
+.stock-bar{height:6px;border-radius:3px;background:#e5e7eb;margin:.5rem 0;overflow:hidden}
+.stock-bar-fill{height:100%;border-radius:3px;background:var(--green-light);transition:.4s}
+
+/* IMAGE RECOGNITION */
+.upload-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:2rem;text-align:center;cursor:pointer;transition:.2s;background:#fafafa;margin-bottom:1rem}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--green-main);background:var(--green-pale)}
+.upload-icon{font-size:2.5rem;margin-bottom:.5rem}
+.upload-text{font-size:.9rem;color:var(--text-mid)}
+.upload-text strong{color:var(--green-main)}
+#file-input{display:none}
+.preview-img{width:100%;max-height:200px;object-fit:cover;border-radius:10px;margin-bottom:1rem}
+.recognition-result{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.recog-header{padding:.8rem 1.1rem;background:var(--green-pale);border-bottom:1px solid var(--border);font-weight:600;font-size:.9rem;color:var(--green-deep);display:flex;align-items:center;gap:.5rem}
+.supplier-list{padding:.75rem}
+.supplier-item{display:flex;align-items:center;gap:.8rem;padding:.65rem;border:1px solid var(--border);border-radius:8px;margin-bottom:.5rem;transition:.2s;cursor:pointer}
+.supplier-item:hover{border-color:var(--green-light);background:var(--green-pale)}
+.supplier-emoji{font-size:1.4rem;width:32px;text-align:center}
+.supplier-info{flex:1}
+.supplier-name{font-weight:600;font-size:.88rem}
+.supplier-loc{font-size:.78rem;color:var(--text-light)}
+.supplier-price{font-size:.82rem;font-weight:600;color:var(--green-main)}
+.confidence-badge{background:var(--green-pale);color:var(--green-deep);font-size:.72rem;font-weight:700;padding:.2rem .6rem;border-radius:50px}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--green-deep);color:#fff;padding:.8rem 1.2rem;border-radius:12px;font-size:.88rem;font-weight:500;box-shadow:var(--shadow-lg);transform:translateY(100px);opacity:0;transition:.3s;z-index:999;max-width:300px}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:var(--radius);padding:2rem;max-width:500px;width:100%;max-height:80vh;overflow-y:auto;position:relative}
+.modal h2{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--green-deep);margin-bottom:.5rem}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text-mid)}
+
+/* UTIL */
+.tag{display:inline-block;background:var(--green-pale);color:var(--green-deep);font-size:.72rem;font-weight:600;padding:.2rem .55rem;border-radius:50px;margin:.15rem}
+.btn-primary{padding:.7rem 1.4rem;background:var(--green-main);color:#fff;border:none;border-radius:50px;cursor:pointer;font-family:'Be Vietnam Pro',sans-serif;font-weight:600;font-size:.9rem;transition:.2s}
+.btn-primary:hover{background:var(--green-deep)}
+.section-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--green-deep);margin-bottom:1.25rem}
+.sub-title{font-size:.85rem;color:var(--text-mid);margin-bottom:1.25rem}
+
+/* PRODUCT DETAIL MODAL */
+.prod-detail-emoji{font-size:5rem;text-align:center;margin-bottom:1rem}
+.nutrient-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.75rem 0}
+.nutrient-item{background:#f8f8f8;border-radius:8px;padding:.6rem .8rem}
+.nutrient-label{font-size:.75rem;color:var(--text-light)}
+.nutrient-value{font-weight:700;font-size:1rem;color:var(--text-dark)}
+
+h3.sticky-sub{font-size:.95rem;font-weight:600;color:var(--green-deep);padding:.6rem 0 .4rem;border-bottom:1px solid var(--border);margin-bottom:.6rem}
+
+/* LOGIN + SMART FEATURES */
+.login-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);padding:.45rem 1rem;border-radius:50px;cursor:pointer;font-family:'Be Vietnam Pro',sans-serif;font-weight:600}
+.user-chip{background:var(--green-pale);color:var(--green-deep);padding:.45rem .8rem;border-radius:50px;font-size:.82rem;font-weight:700}
+.login-box{display:grid;gap:.8rem;margin-top:1rem}
+.login-box input,.login-box select{padding:.75rem 1rem;border:1.5px solid var(--border);border-radius:10px;font-family:'Be Vietnam Pro',sans-serif;outline:none}
+.login-box input:focus,.login-box select:focus{border-color:var(--green-light)}
+.login-note{font-size:.82rem;color:var(--text-mid);background:#f8f8f8;border-radius:10px;padding:.75rem;line-height:1.6}
+.smart-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-bottom:1.2rem}
+.smart-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow)}
+.smart-card h3{font-size:.98rem;color:var(--green-deep);margin-bottom:.55rem}
+.smart-number{font-size:1.8rem;font-weight:800;color:var(--green-main)}
+.smart-small{font-size:.82rem;color:var(--text-mid);line-height:1.55}
+.alert-list{display:grid;gap:.7rem}
+.alert-item{background:#fff;border-left:5px solid var(--green-main);border-radius:12px;padding:.85rem 1rem;box-shadow:var(--shadow);font-size:.88rem;line-height:1.5}
+.alert-item.danger{border-left-color:var(--red);background:#fff7f7}
+.alert-item.warn{border-left-color:var(--amber);background:#fffaf0}
+.alert-item.ok{border-left-color:var(--green-light)}
+.role-hidden{display:none!important}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span>🌾</span> Thực Phẩm Việt</div>
+  <nav>
+    <a href="#" onclick="showTab('shop')">Cửa hàng</a>
+    <a href="#" onclick="showTab('warehouse')">Kho hàng</a>
+    <a href="#" onclick="showTab('recognize')">Nhận diện</a>
+    <a href="#" onclick="showTab('smart')" data-role="admin,staff">Thông minh</a>
+  </nav>
+  <span class="user-chip" id="user-chip">Chưa đăng nhập</span>
+  <button class="login-btn" onclick="openLogin()">Đăng nhập</button>
+  <button class="cart-btn" onclick="toggleCart()">🛒 Giỏ hàng <span class="cart-count" id="cart-count">0</span></button>
+</header>
+
+<div class="hero">
+  <h1>Tươi từ ruộng,<br>sạch đến bàn</h1>
+  <p>Thực phẩm Việt chất lượng cao – hỗ trợ dinh dưỡng thông minh, gợi ý chế biến bằng AI</p>
+  <div class="feature-pills">
+    <span class="pill">🥗 Tư vấn dinh dưỡng BMI</span>
+    <span class="pill">🤖 Nhận diện sản phẩm AI</span>
+    <span class="pill">👨‍🍳 Gợi ý chế biến thông minh</span>
+    <span class="pill">📦 Cảnh báo kho hàng</span>
+    <span class="pill">🧠 Gợi ý nhập hàng & khuyến mãi</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('shop')">🛍️ Cửa hàng</button>
+  <button class="tab" onclick="showTab('warehouse')">📦 Quản lý kho</button>
+  <button class="tab" onclick="showTab('recognize')">🔍 Nhận diện sản phẩm</button>
+  <button class="tab" onclick="showTab('smart')" data-role="admin,staff">🧠 Cảnh báo sản phẩm</button>
+</div>
+
+<div class="main">
+  <!-- LEFT: SECTIONS -->
+  <div>
+    <!-- SHOP -->
+    <div class="section active" id="section-shop">
+      <div class="search-bar">
+        <input type="text" placeholder="🔍 Tìm sản phẩm..." id="search-input" oninput="filterProducts()">
+      </div>
+      <div class="filter-btns" id="filter-btns">
+        <button class="filter-btn active" onclick="filterCat('all',this)">Tất cả</button>
+        <button class="filter-btn" onclick="filterCat('rau',this)">🥬 Rau củ</button>
+        <button class="filter-btn" onclick="filterCat('qua',this)">🍎 Trái cây</button>
+        <button class="filter-btn" onclick="filterCat('hat',this)">🌾 Hạt & Ngũ cốc</button>
+        <button class="filter-btn" onclick="filterCat('cu',this)">🥕 Củ quả</button>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </div>
+
+    <!-- WAREHOUSE -->
+    <div class="section" id="section-warehouse">
+      <div class="section-title">📦 Quản lý xuất nhập kho</div>
+      <div class="sub-title">Nhập số lượng cần nhập/xuất – hệ thống sẽ cảnh báo nếu thừa hoặc thiếu so với mức tối ưu.</div>
+      <div class="warehouse-grid" id="warehouse-grid"></div>
+    </div>
+
+    <!-- RECOGNIZE -->
+    <div class="section" id="section-recognize">
+      <div class="section-title">🔍 Nhận diện sản phẩm bằng AI</div>
+      <div class="sub-title">Tải ảnh lên – AI sẽ nhận diện loại nông sản và gợi ý các nhà cung cấp tương tự.</div>
+
+      <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()" ondragover="e=>{e.preventDefault();this.classList.add('drag')}" ondragleave="e=>{this.classList.remove('drag')}" ondrop="handleDrop(event)">
+        <div class="upload-icon">📸</div>
+        <div class="upload-text"><strong>Nhấn để tải ảnh lên</strong> hoặc kéo thả vào đây</div>
+        <div class="upload-text" style="font-size:.78rem;margin-top:.3rem;color:var(--text-light)">Hỗ trợ JPG, PNG, WebP</div>
+      </div>
+      <input type="file" id="file-input" accept="image/*" onchange="handleFileSelect(event)">
+
+      <div id="recog-preview" style="display:none"></div>
+      <div id="recog-result" style="display:none"></div>
+    </div>
+
+    <!-- SMART -->
+    <div class="section" id="section-smart">
+      <div class="section-title">🧠 Trung tâm cảnh báo </div>
+      <div class="sub-title">Hệ thống tự phân tích tồn kho, tốc độ bán, hạn sử dụng và đề xuất nhập hàng/khuyến mãi.</div>
+      <div class="smart-grid" id="smart-summary"></div>
+      <div class="alert-list" id="smart-alerts"></div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+    <!-- BMI & CALORIES -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <span class="panel-icon">⚖️</span>
+        <h3>Tư vấn dinh dưỡng BMI</h3>
+      </div>
+      <div class="panel-body">
+        <div class="bmi-inputs">
+          <div class="input-group">
+            <label>Chiều cao (cm)</label>
+            <input type="number" id="height-input" placeholder="165" min="100" max="250" oninput="calcBMI()">
+          </div>
+          <div class="input-group">
+            <label>Cân nặng (kg)</label>
+            <input type="number" id="weight-input" placeholder="60" min="30" max="200" oninput="calcBMI()">
+          </div>
+        </div>
+        <div class="bmi-result" id="bmi-result">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <div class="bmi-number" id="bmi-value">--</div>
+              <div class="bmi-label" id="bmi-label">--</div>
+            </div>
+            <div class="diet-modes">
+              <button class="diet-mode diet-maintain active" onclick="setDiet('maintain',this)">Duy trì</button>
+              <button class="diet-mode diet-lose" onclick="setDiet('lose',this)">Giảm cân</button>
+              <button class="diet-mode diet-gain" onclick="setDiet('gain',this)">Tăng cân</button>
+            </div>
+          </div>
+          <div class="bmi-advice" id="bmi-advice"></div>
+        </div>
+        <div class="calorie-info" id="calorie-info"></div>
+        <div id="selected-product-info" style="margin-top:.75rem;display:none">
+          <h3 class="sticky-sub">📊 Thông tin sản phẩm đang xem</h3>
+          <div id="product-calorie-display"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CART -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <span class="panel-icon">🛒</span>
+        <h3>Giỏ hàng</h3>
+      </div>
+      <div class="panel-body">
+        <div class="cart-items" id="cart-items">
+          <div class="empty-cart">Giỏ hàng trống – hãy thêm sản phẩm!</div>
+        </div>
+        <div id="cart-footer" style="display:none">
+          <div class="cart-total">
+            <span class="cart-total-label">Tổng cộng</span>
+            <span class="cart-total-price" id="cart-total">0 ₫</span>
+          </div>
+          <button class="checkout-btn" onclick="checkout()">Đặt hàng ngay →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECIPE AI -->
+    <div class="panel-card" id="recipe-card" style="display:none">
+      <div class="panel-header">
+        <span class="panel-icon">👨‍🍳</span>
+        <h3>Gợi ý chế biến <span class="ai-badge">✨ AI</span></h3>
+      </div>
+      <div class="panel-body">
+        <div class="recipe-section" id="recipe-section"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- LOGIN / REGISTER MODAL -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeLogin()">✕</button>
+    <h2 id="auth-title">Chọn vai trò</h2>
+ 
+    <div class="login-box" id="role-offer">
+      <button class="btn-primary" onclick="chooseRole('admin')">👑 Admin</button>
+      <button class="btn-primary" onclick="chooseRole('staff')">👨‍💼 Nhân viên</button>
+      <button class="btn-primary" onclick="chooseRole('customer')">🛒 Khách hàng</button>
+    </div>
+    <div class="login-box" id="customer-offer" style="display:none">
+      <button class="btn-primary" onclick="showAuthForm('login')">Đăng nhập khách hàng</button>
+      <button class="btn-primary" style="background:var(--amber)" onclick="showAuthForm('register')">Đăng ký khách hàng</button>
+      <button class="btn-primary" style="background:#888" onclick="backToRole()">← Quay lại</button>
+    </div>
+    <div class="login-box" id="login-form" style="display:none">
+      <input id="login-username" placeholder="Tên đăng nhập">
+      <input id="login-password" type="password" placeholder="Mật khẩu">
+      <label style="font-size:.82rem;color:var(--text-mid)"><input type="checkbox" onchange="togglePassword(this)"> Hiện mật khẩu</label>
+      <button class="btn-primary" onclick="login()">Đăng nhập</button>
+      <button class="btn-primary" style="background:#888" onclick="backToRole()">← Quay lại</button>
+      <div id="login-message" style="font-size:.85rem;font-weight:600"></div>
+    </div>
+    <div class="login-box" id="register-form" style="display:none">
+      <input id="reg-fullname" placeholder="Họ và tên khách hàng">
+      <input id="reg-username" placeholder="Tên đăng nhập">
+      <input id="reg-password" type="password" placeholder="Mật khẩu">
+      <input id="reg-confirm" type="password" placeholder="Nhập lại mật khẩu">
+      <button class="btn-primary" onclick="registerCustomer()">Đăng ký</button>
+      <button class="btn-primary" style="background:#888" onclick="backToCustomerOffer()">← Quay lại</button>
+      <div id="register-message" style="font-size:.85rem;font-weight:600"></div>
+    </div>
+    <button class="btn-primary" style="background:#777;margin-top:1rem;width:100%" onclick="logout()">Đăng xuất</button>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="product-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────
+const PRODUCTS = [
+  {id:1,name:'Cải bắp',cat:'rau',emoji:'🥬',price:12000,unit:'kg',calories:25,protein:1.3,carbs:5.8,fat:0.1,fiber:2.5,tags:['Vitamin C','Rau xanh'],desc:'Cải bắp Đà Lạt tươi giòn, giàu vitamin C và chất xơ. Thích hợp xào, luộc, salad.',pairs:['🥕 Cà rốt','🍅 Cà chua','🧄 Tỏi'],avoid:['🍈 Dưa hấu (gây đầy bụng)'],stock:80,min_stock:20,max_stock:150},
+  {id:2,name:'Cà rốt',cat:'cu',emoji:'🥕',price:18000,unit:'kg',calories:41,protein:0.9,carbs:9.6,fat:0.2,fiber:2.8,tags:['Beta-carotene','Vitamin A'],desc:'Cà rốt tươi đất đỏ Lâm Đồng, giàu beta-carotene, ngọt tự nhiên.',pairs:['🥬 Cải bắp','🧅 Hành','🍖 Thịt bò'],avoid:['🍋 Chanh (phá hủy vitamin C)'],stock:60,min_stock:15,max_stock:120},
+  {id:3,name:'Cà chua',cat:'rau',emoji:'🍅',price:22000,unit:'kg',calories:18,protein:0.9,carbs:3.9,fat:0.2,fiber:1.2,tags:['Lycopene','Vitamin C'],desc:'Cà chua bi đỏ Đà Lạt, ngọt chua tự nhiên, giàu lycopene chống oxy hóa.',pairs:['🧅 Hành tây','🥬 Cải','🫑 Ớt chuông'],avoid:['🥒 Dưa leo (mất vitamin C khi kết hợp)'],stock:45,min_stock:20,max_stock:100},
+  {id:4,name:'Rau muống',cat:'rau',emoji:'🌿',price:8000,unit:'bó',calories:19,protein:2.6,carbs:3.1,fat:0.2,fiber:2.1,tags:['Sắt','Canxi'],desc:'Rau muống sạch, giàu sắt và canxi. Xào tỏi cực ngon.',pairs:['🧄 Tỏi','🌶️ Ớt','🍖 Thịt lợn'],avoid:['🥛 Sữa (cản trở hấp thụ sắt)'],stock:30,min_stock:10,max_stock:60},
+  {id:5,name:'Xoài',cat:'qua',emoji:'🥭',price:35000,unit:'kg',calories:60,protein:0.8,carbs:15,fat:0.4,fiber:1.6,tags:['Vitamin C','Vitamin A'],desc:'Xoài cát Hòa Lộc ngọt thơm, giàu vitamin C và enzyme tiêu hóa.',pairs:['🍍 Dứa','🫐 Việt quất','🍋 Chanh'],avoid:['🥛 Sữa (gây khó tiêu)'],stock:40,min_stock:10,max_stock:80},
+  {id:6,name:'Chuối',cat:'qua',emoji:'🍌',price:15000,unit:'nải',calories:89,protein:1.1,carbs:22.8,fat:0.3,fiber:2.6,tags:['Kali','Vitamin B6'],desc:'Chuối tiêu vàng tự nhiên, giàu kali và vitamin B6, tốt cho tim mạch.',pairs:['🍯 Mật ong','🥛 Sữa chua','🌾 Yến mạch'],avoid:['🥤 Nước có ga (đầy hơi)'],stock:55,min_stock:20,max_stock:100},
+  {id:7,name:'Khoai lang',cat:'cu',emoji:'🍠',price:14000,unit:'kg',calories:86,protein:1.6,carbs:20,fat:0.1,fiber:3.0,tags:['Vitamin A','Chất xơ'],desc:'Khoai lang mật ngọt, giàu vitamin A và chất xơ, chỉ số GI thấp.',pairs:['🥛 Sữa','🍯 Mật ong','🌰 Hạt'],avoid:['🍎 Táo (gây táo bón khi ăn nhiều)'],stock:70,min_stock:25,max_stock:130},
+  {id:8,name:'Gạo lứt',cat:'hat',emoji:'🌾',price:28000,unit:'kg',calories:111,protein:2.6,carbs:23,fat:0.9,fiber:1.8,tags:['Nguyên cám','Vitamin B'],desc:'Gạo lứt hữu cơ An Giang, giàu vitamin B, tốt cho người tiểu đường.',pairs:['🫘 Đậu xanh','🥦 Bông cải','🐟 Cá'],avoid:[],stock:90,min_stock:30,max_stock:180},
+  {id:9,name:'Đậu xanh',cat:'hat',emoji:'🫘',price:32000,unit:'kg',calories:347,protein:23.9,carbs:62.6,fat:1.2,fiber:16.3,tags:['Protein','Chất xơ'],desc:'Đậu xanh hữu cơ Đồng Nai, protein cao, tốt cho detox cơ thể.',pairs:['🌾 Gạo lứt','🫚 Dừa','🧅 Hành'],avoid:['🍊 Cam (cản trở hấp thụ protein)'],stock:50,min_stock:15,max_stock:90},
+  {id:10,name:'Ớt chuông',cat:'rau',emoji:'🫑',price:25000,unit:'kg',calories:31,protein:1.0,carbs:6.0,fat:0.3,fiber:2.1,tags:['Vitamin C','Antioxidant'],desc:'Ớt chuông 3 màu Đà Lạt, giàu vitamin C gấp 3 lần cam, tươi giòn.',pairs:['🧄 Tỏi','🍅 Cà chua','🥕 Cà rốt'],avoid:[],stock:35,min_stock:12,max_stock:70},
+  {id:11,name:'Bưởi',cat:'qua',emoji:'🍊',price:20000,unit:'quả',calories:42,protein:0.8,carbs:10.7,fat:0.1,fiber:1.1,tags:['Vitamin C','Kali'],desc:'Bưởi da xanh Bến Tre ngọt thanh, giàu vitamin C, tốt cho tim mạch.',pairs:['🍯 Mật ong','🫐 Việt quất'],avoid:['💊 Thuốc (tương tác thuốc)'],stock:25,min_stock:8,max_stock:60},
+  {id:12,name:'Nấm rơm',cat:'rau',emoji:'🍄',price:45000,unit:'kg',calories:22,protein:3.3,carbs:3.3,fat:0.3,fiber:1.0,tags:['Protein','Vitamin D'],desc:'Nấm rơm tươi miền Tây, thịt giòn, thơm ngon, giàu protein và vitamin D.',pairs:['🧄 Tỏi','🥦 Bông cải','🐓 Gà'],avoid:['🦐 Tôm (kết hợp không hợp)'],stock:15,min_stock:5,max_stock:35},
+];
+
+
+// Bổ sung dữ liệu nghiệp vụ để chạy các chức năng thông minh
+const EXTRA_PRODUCT_DATA = {
+  1:{expireDate:'2026-05-05',sales7d:32}, 2:{expireDate:'2026-05-08',sales7d:26},
+  3:{expireDate:'2026-04-29',sales7d:38}, 4:{expireDate:'2026-04-27',sales7d:24},
+  5:{expireDate:'2026-04-28',sales7d:18}, 6:{expireDate:'2026-05-03',sales7d:30},
+  7:{expireDate:'2026-05-15',sales7d:16}, 8:{expireDate:'2026-08-30',sales7d:20},
+  9:{expireDate:'2026-09-10',sales7d:14}, 10:{expireDate:'2026-05-01',sales7d:19},
+  11:{expireDate:'2026-05-04',sales7d:12}, 12:{expireDate:'2026-04-28',sales7d:9}
+};
+PRODUCTS.forEach(p => Object.assign(p, EXTRA_PRODUCT_DATA[p.id] || {expireDate:'2026-06-01', sales7d:10}));
+
+const SUPPLIERS = {
+  'rau': [
+    {name:'HTX Rau sạch Đà Lạt',loc:'Lâm Đồng',price:'Cạnh tranh',emoji:'🌿',match:96},
+    {name:'Nông trại Organic Hòa Bình',loc:'Hòa Bình',price:'Cao cấp',emoji:'🥬',match:89},
+    {name:'Công ty CP Thực phẩm xanh',loc:'TP.HCM',price:'Trung bình',emoji:'🌱',match:82},
+  ],
+  'qua': [
+    {name:'Vựa trái cây Tiền Giang',loc:'Tiền Giang',price:'Cạnh tranh',emoji:'🍎',match:95},
+    {name:'HTX Trái cây Cần Thơ',loc:'Cần Thơ',price:'Trung bình',emoji:'🥭',match:88},
+    {name:'Agri Fruits Đồng Tháp',loc:'Đồng Tháp',price:'Cạnh tranh',emoji:'🍊',match:84},
+  ],
+  'hat': [
+    {name:'Gạo Trung An',loc:'Cần Thơ',price:'Cao cấp',emoji:'🌾',match:97},
+    {name:'HTX Nông nghiệp An Giang',loc:'An Giang',price:'Trung bình',emoji:'🫘',match:91},
+    {name:'Công ty Lúa Vàng Việt',loc:'Long An',price:'Cạnh tranh',emoji:'🌻',match:85},
+  ],
+  'cu': [
+    {name:'Nông sản Sơn La',loc:'Sơn La',price:'Cạnh tranh',emoji:'🥕',match:93},
+    {name:'HTX Củ quả Lâm Đồng',loc:'Lâm Đồng',price:'Cao cấp',emoji:'🍠',match:87},
+    {name:'Vựa rau củ Hà Nội',loc:'Hà Nội',price:'Trung bình',emoji:'🥔',match:80},
+  ],
+};
+
+// ─── STATE ────────────────────────────────────────────────────────
+let cart = {};
+let currentDiet = 'maintain';
+let currentBMI = null;
+let currentCat = 'all';
+let selectedProduct = null;
+let recipeTimeout = null;
+let currentUser = null;
+let loginFailCount = 0;
+let lockUntil = 0;
+
+// ─── INIT ────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('currentUser');
+  if (saved) currentUser = JSON.parse(saved);
+  renderProducts();
+  renderWarehouse();
+  renderSmartDashboard();
+  applyRoleUI();
+});
+
+// ─── TABS ────────────────────────────────────────────────────────
+function showTab(tab) {
+  if ((tab === 'warehouse' || tab === 'smart') && !hasRole(['admin','staff'])) {
+    showToast('🔒 Bạn cần đăng nhập Admin hoặc Nhân viên để dùng chức năng này');
+    openLogin();
+    return;
+  }
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + tab).classList.add('active');
+  const tabs = document.querySelectorAll('.tab');
+  const map = {shop:0, warehouse:1, recognize:2, smart:3};
+  if (map[tab] !== undefined) tabs[map[tab]].classList.add('active');
+}
+
+// ─── PRODUCTS ────────────────────────────────────────────────────
+function filterCat(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts();
+}
+
+function filterProducts() {
+  renderProducts();
+}
+
+function renderProducts() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const grid = document.getElementById('product-grid');
+  const filtered = PRODUCTS.filter(p => {
+    const matchCat = currentCat === 'all' || p.cat === currentCat;
+    const matchQ = !q || p.name.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card ${cart[p.id] ? 'selected' : ''}" id="card-${p.id}" onclick="selectProduct(${p.id})">
+      <div class="prod-img">
+        <span>${p.emoji}</span>
+        ${p.tags[0] ? `<span class="prod-badge">${p.tags[0]}</span>` : ''}
+      </div>
+      <div class="prod-body">
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-cat">${getCatLabel(p.cat)}</div>
+        <div class="prod-price">${p.price.toLocaleString('vi-VN')} ₫<span class="prod-unit">/${p.unit}</span></div>
+        <div class="prod-cals">🔥 ${p.calories} kcal / 100g</div>
+        <button class="add-btn" onclick="event.stopPropagation();addToCart(${p.id})">
+          ${cart[p.id] ? `✓ Đã thêm (${cart[p.id]})` : '+ Thêm vào giỏ'}
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getCatLabel(cat) {
+  return {rau:'🥬 Rau xanh',qua:'🍎 Trái cây',hat:'🌾 Hạt & Ngũ cốc',cu:'🥕 Củ quả'}[cat] || cat;
+}
+
+function selectProduct(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  selectedProduct = p;
+  showProductModal(p);
+  showCalorieInfo(p);
+}
+
+function showProductModal(p) {
+  const modal = document.getElementById('product-modal');
+  document.getElementById('modal-content').innerHTML = `
+    <div class="prod-detail-emoji">${p.emoji}</div>
+    <h2 style="font-family:'Playfair Display',serif;color:var(--green-deep);margin-bottom:.25rem">${p.name}</h2>
+    <p style="color:var(--text-mid);font-size:.85rem;margin-bottom:1rem">${p.desc}</p>
+    <div style="display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:1rem">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <h3 class="sticky-sub">🔥 Thông tin dinh dưỡng (per 100g)</h3>
+    <div class="nutrient-grid">
+      <div class="nutrient-item"><div class="nutrient-label">Calories</div><div class="nutrient-value">${p.calories} kcal</div></div>
+      <div class="nutrient-item"><div class="nutrient-label">Protein</div><div class="nutrient-value">${p.protein}g</div></div>
+      <div class="nutrient-item"><div class="nutrient-label">Carbohydrate</div><div class="nutrient-value">${p.carbs}g</div></div>
+      <div class="nutrient-item"><div class="nutrient-label">Chất béo</div><div class="nutrient-value">${p.fat}g</div></div>
+      <div class="nutrient-item"><div class="nutrient-label">Chất xơ</div><div class="nutrient-value">${p.fiber}g</div></div>
+    </div>
+    ${p.pairs.length ? `<h3 class="sticky-sub" style="margin-top:.75rem">✅ Kết hợp tốt với</h3>
+    <p style="font-size:.85rem;color:#16a34a">${p.pairs.join(' &nbsp;·&nbsp; ')}</p>` : ''}
+    ${p.avoid.length ? `<h3 class="sticky-sub" style="margin-top:.75rem">⚠️ Không nên kết hợp</h3>
+    <p style="font-size:.85rem;color:#dc2626">${p.avoid.join(' &nbsp;·&nbsp; ')}</p>` : ''}
+    <button class="btn-primary" style="width:100%;margin-top:1.5rem" onclick="addToCart(${p.id});closeModal()">🛒 Thêm vào giỏ hàng</button>
+  `;
+  modal.classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('product-modal').classList.remove('open');
+}
+
+// ─── CALORIES & BMI ──────────────────────────────────────────────
+function showCalorieInfo(p) {
+  const el = document.getElementById('selected-product-info');
+  const display = document.getElementById('product-calorie-display');
+  el.style.display = 'block';
+  let calorieAdvice = '';
+  if (currentBMI) {
+    const dailyCal = getDailyCalories();
+    const servings = Math.round((dailyCal * 0.15) / p.calories * 100);
+    calorieAdvice = `<div style="margin-top:.4rem;padding:.5rem .75rem;background:var(--green-pale);border-radius:8px;font-size:.8rem;color:var(--green-deep)">
+      💡 Với chế độ <strong>${getDietLabel()}</strong>, bạn nên ăn khoảng <strong>${servings}g ${p.name}</strong>/ngày.
+    </div>`;
+  }
+  display.innerHTML = `
+    <div style="display:flex;align-items:center;gap:.8rem;padding:.5rem;background:#f9f9f9;border-radius:8px">
+      <span style="font-size:2rem">${p.emoji}</span>
+      <div>
+        <div style="font-weight:600;font-size:.9rem">${p.name}</div>
+        <div style="font-size:.8rem;color:var(--text-mid)">🔥 ${p.calories} kcal · 💪 ${p.protein}g protein · 🌾 ${p.carbs}g carbs</div>
+      </div>
+    </div>
+    ${calorieAdvice}
+  `;
+}
+
+function calcBMI() {
+  const h = parseFloat(document.getElementById('height-input').value);
+  const w = parseFloat(document.getElementById('weight-input').value);
+  if (!h || !w || h < 100 || w < 30) return;
+  const bmi = w / ((h/100) ** 2);
+  currentBMI = { bmi, h, w };
+  const result = document.getElementById('bmi-result');
+  result.style.display = 'block';
+  document.getElementById('bmi-value').textContent = bmi.toFixed(1);
+  let label, advice, color;
+  if (bmi < 18.5) {
+    label = '⚠️ Thiếu cân'; color = '#f59e0b';
+    advice = 'Bạn đang thiếu cân. Nên tăng cường thực phẩm giàu calo lành mạnh như khoai lang, gạo lứt, đậu và trái cây.';
+  } else if (bmi < 23) {
+    label = '✅ Bình thường'; color = '#16a34a';
+    advice = 'Chỉ số BMI của bạn lý tưởng. Tiếp tục duy trì chế độ ăn cân bằng với rau xanh, trái cây và ngũ cốc nguyên hạt.';
+  } else if (bmi < 27.5) {
+    label = '⚠️ Thừa cân'; color = '#f59e0b';
+    advice = 'Nên tăng cường rau xanh ít calo, giảm tinh bột. Ưu tiên: rau muống, cải bắp, cà chua, dưa leo.';
+  } else {
+    label = '🚨 Béo phì'; color = '#ef4444';
+    advice = 'Cần điều chỉnh chế độ ăn nghiêm túc. Ưu tiên rau xanh, hạn chế đường và tinh bột. Tham khảo bác sĩ dinh dưỡng.';
+  }
+  document.getElementById('bmi-label').textContent = label;
+  document.getElementById('bmi-label').style.color = color;
+  document.getElementById('bmi-advice').textContent = advice;
+  updateCalorieInfo();
+  if (selectedProduct) showCalorieInfo(selectedProduct);
+}
+
+function setDiet(mode, btn) {
+  currentDiet = mode;
+  document.querySelectorAll('.diet-mode').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateCalorieInfo();
+  if (selectedProduct) showCalorieInfo(selectedProduct);
+}
+
+function getDailyCalories() {
+  if (!currentBMI) return 2000;
+  const { h, w } = currentBMI;
+  const bmr = 10 * w + 6.25 * h - 5 * 25 + 5;
+  const tdee = bmr * 1.4;
+  if (currentDiet === 'lose') return Math.round(tdee - 500);
+  if (currentDiet === 'gain') return Math.round(tdee + 500);
+  return Math.round(tdee);
+}
+
+function getDietLabel() {
+  return {maintain:'duy trì cân nặng',lose:'giảm cân',gain:'tăng cân'}[currentDiet];
+}
+
+function updateCalorieInfo() {
+  if (!currentBMI) return;
+  const cal = getDailyCalories();
+  const el = document.getElementById('calorie-info');
+  el.style.display = 'block';
+  el.innerHTML = `<strong>🎯 Nhu cầu calo: ${cal.toLocaleString()} kcal/ngày</strong> (chế độ ${getDietLabel()})<br>
+  Protein: ~${Math.round(cal*0.25/4)}g · Carbs: ~${Math.round(cal*0.45/4)}g · Chất béo: ~${Math.round(cal*0.30/9)}g`;
+}
+
+// ─── CART ────────────────────────────────────────────────────────
+function addToCart(id) {
+  cart[id] = (cart[id] || 0) + 1;
+  renderCart();
+  renderProducts();
+  showToast(`✅ Đã thêm ${PRODUCTS.find(p=>p.id===id).name} vào giỏ!`);
+  triggerRecipeAI();
+}
+
+function updateQty(id, delta) {
+  cart[id] = (cart[id] || 0) + delta;
+  if (cart[id] <= 0) delete cart[id];
+  renderCart();
+  renderProducts();
+  triggerRecipeAI();
+}
+
+function renderCart() {
+  const items = Object.keys(cart);
+  const container = document.getElementById('cart-items');
+  const footer = document.getElementById('cart-footer');
+  const count = document.getElementById('cart-count');
+  count.textContent = items.reduce((a,id)=>a+cart[id],0);
+  if (!items.length) {
+    container.innerHTML = '<div class="empty-cart">Giỏ hàng trống – hãy thêm sản phẩm!</div>';
+    footer.style.display = 'none';
+    document.getElementById('recipe-card').style.display = 'none';
+    return;
+  }
+  let total = 0;
+  container.innerHTML = items.map(id => {
+    const p = PRODUCTS.find(x => x.id == id);
+    const subtotal = p.price * cart[id];
+    total += subtotal;
+    return `<div class="cart-item">
+      <span class="cart-item-emoji">${p.emoji}</span>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${p.name}</div>
+        <div class="cart-item-price">${(p.price).toLocaleString('vi-VN')} ₫/${p.unit}</div>
+      </div>
+      <div class="qty-controls">
+        <button class="qty-btn" onclick="updateQty(${id},-1)">−</button>
+        <span class="qty-num">${cart[id]}</span>
+        <button class="qty-btn" onclick="updateQty(${id},1)">+</button>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('cart-total').textContent = total.toLocaleString('vi-VN') + ' ₫';
+  footer.style.display = 'block';
+}
+
+function checkout() {
+  if (!Object.keys(cart).length) return;
+  let blocked = [];
+  Object.keys(cart).forEach(id => {
+    const p = PRODUCTS.find(x => x.id == id);
+    if (cart[id] > p.stock) blocked.push(`${p.name} chỉ còn ${p.stock} ${p.unit}`);
+  });
+  if (blocked.length) {
+    showToast('🚨 Không đủ hàng: ' + blocked.join('; '));
+    return;
+  }
+  Object.keys(cart).forEach(id => {
+    const p = PRODUCTS.find(x => x.id == id);
+    p.stock -= cart[id];
+    p.sales7d += cart[id];
+  });
+  showToast('🎉 Đặt hàng thành công! Kho đã tự động trừ hàng.');
+  cart = {};
+  renderCart();
+  renderProducts();
+  renderWarehouse();
+  renderSmartDashboard();
+  document.getElementById('recipe-card').style.display = 'none';
+}
+
+function toggleCart() {
+  const cartPanel = document.querySelector('.right-panel');
+  cartPanel.scrollIntoView({behavior:'smooth'});
+}
+
+// ─── RECIPE AI ────────────────────────────────────────────────────
+function triggerRecipeAI() {
+  const items = Object.keys(cart);
+  if (!items.length) return;
+  const card = document.getElementById('recipe-card');
+  const section = document.getElementById('recipe-section');
+  card.style.display = 'block';
+  section.innerHTML = '<div class="recipe-loading">AI đang phân tích giỏ hàng của bạn...</div>';
+  clearTimeout(recipeTimeout);
+  recipeTimeout = setTimeout(async () => {
+    const names = items.map(id => PRODUCTS.find(p=>p.id==id).name);
+    await fetchRecipeAI(names, section);
+  }, 800);
+}
+
+async function fetchRecipeAI(names, section) {
+  // Bản chạy ổn định: dùng AI giả lập nội bộ, không cần API key nên không bị lỗi mạng/CORS.
+  const names2 = Object.keys(cart).map(id => PRODUCTS.find(p=>p.id==id));
+  await new Promise(r => setTimeout(r, 600));
+  section.innerHTML = `<div class="recipe-result">
+    <h4>🍲 Món gợi ý từ giỏ hàng của bạn</h4>
+    ${generateMockRecipe(names2)}
+    <h4>🧠 Nhận xét thông minh</h4>
+    <p>${smartCartAdvice(names2)}</p>
+  </div>`;
+}
+
+function generateMockRecipe(products) {
+  const pairs = products.flatMap(p => p.pairs.slice(0,1));
+  const avoids = products.flatMap(p => p.avoid);
+  return `<p>Với <strong>${products.map(p=>p.name).join(', ')}</strong>, bạn có thể chế biến:</p>
+  <p>🥗 <strong>Salad rau tươi</strong>: Trộn đều các rau củ, thêm dầu ô liu và chanh – thanh mát, nhiều vitamin.</p>
+  <p>🍜 <strong>Canh rau hỗn hợp</strong>: Cho tất cả vào nồi nước dùng, nêm muối và hành – đơn giản, bổ dưỡng.</p>
+  <h4>💡 Nên mua thêm</h4>
+  <p class="good-combo">✅ ${pairs.slice(0,2).join(', ') || 'Tỏi, hành lá'} – giúp tăng hương vị và dinh dưỡng</p>
+  ${avoids.length ? `<h4>⚠️ Lưu ý khi kết hợp</h4><p class="bad-combo">🚫 ${avoids[0]}</p>` : ''}`;
+}
+
+// ─── WAREHOUSE ───────────────────────────────────────────────────
+function renderWarehouse() {
+  const grid = document.getElementById('warehouse-grid');
+  grid.innerHTML = PRODUCTS.map(p => {
+    const pct = Math.round(p.stock / p.max_stock * 100);
+    const color = pct < 25 ? '#ef4444' : pct > 85 ? '#f59e0b' : '#4caf50';
+    return `<div class="wh-card">
+      <div class="wh-item-name">${p.emoji} ${p.name}</div>
+      <div class="wh-stock">Tồn kho: <strong>${p.stock}</strong> ${p.unit} &nbsp;|&nbsp; Tối thiểu: ${p.min_stock} &nbsp;|&nbsp; Tối đa: ${p.max_stock}</div>
+      <div class="stock-bar"><div class="stock-bar-fill" style="width:${pct}%;background:${color}"></div></div>
+      <div class="wh-controls">
+        <div class="wh-input-wrap">
+          <span class="wh-label">Nhập kho (${p.unit})</span>
+          <input class="wh-input" type="number" id="in-${p.id}" placeholder="0" min="0">
+        </div>
+        <div class="wh-input-wrap">
+          <span class="wh-label">Xuất kho (${p.unit})</span>
+          <input class="wh-input" type="number" id="out-${p.id}" placeholder="0" min="0">
+        </div>
+      </div>
+      <div style="display:flex;gap:.5rem;margin-top:.5rem">
+        <button class="wh-btn wh-in" style="flex:1" onclick="processWarehouse(${p.id},'in')">📥 Nhập</button>
+        <button class="wh-btn wh-out" style="flex:1" onclick="processWarehouse(${p.id},'out')">📤 Xuất</button>
+      </div>
+      <div class="wh-alert" id="alert-${p.id}"></div>
+    </div>`;
+  }).join('');
+}
+
+function processWarehouse(id, action) {
+  const p = PRODUCTS.find(x => x.id === id);
+  const val = parseFloat(document.getElementById(`${action === 'in' ? 'in' : 'out'}-${id}`).value) || 0;
+  const alertEl = document.getElementById(`alert-${id}`);
+  if (val <= 0) { showToast('⚠️ Vui lòng nhập số lượng hợp lệ'); return; }
+
+  let newStock = action === 'in' ? p.stock + val : p.stock - val;
+  let msg = '', cls = '';
+
+  if (action === 'in') {
+    if (newStock > p.max_stock) {
+      const surplus = newStock - p.max_stock;
+      msg = `🚨 THỪA KHO! Nhập ${val} ${p.unit} → tồn kho sẽ là ${newStock} ${p.unit}, vượt mức tối đa ${p.max_stock} ${p.unit}. Dư thừa: +${surplus} ${p.unit}.`;
+      cls = 'surplus';
+    } else if (newStock < p.min_stock) {
+      msg = `⚠️ Vẫn dưới mức tối thiểu sau khi nhập. Còn thiếu: ${p.min_stock - newStock} ${p.unit} nữa.`;
+      cls = 'warn';
+    } else {
+      p.stock = newStock;
+      msg = `✅ Nhập thành công! Tồn kho: ${newStock} ${p.unit}`;
+      cls = 'ok';
+    }
+  } else {
+    if (val > p.stock) {
+      const shortage = val - p.stock;
+      msg = `🚨 THIẾU HÀNG! Yêu cầu xuất ${val} ${p.unit} nhưng chỉ còn ${p.stock} ${p.unit}. Thiếu: ${shortage} ${p.unit}.`;
+      cls = 'warn';
+    } else {
+      p.stock = newStock;
+      if (p.stock < p.min_stock) {
+        msg = `⚠️ Đã xuất ${val} ${p.unit}. Cảnh báo: tồn kho còn ${p.stock} ${p.unit}, dưới mức tối thiểu (${p.min_stock} ${p.unit}). Cần nhập thêm!`;
+        cls = 'warn';
+      } else {
+        msg = `✅ Xuất thành công! Tồn kho còn: ${p.stock} ${p.unit}`;
+        cls = 'ok';
+      }
+    }
+  }
+
+  alertEl.textContent = msg;
+  alertEl.className = `wh-alert ${cls}`;
+  alertEl.style.display = 'block';
+  if (cls !== 'warn' && cls !== 'surplus') {
+    renderWarehouse();
+    document.getElementById(`alert-${id}`).textContent = msg;
+    document.getElementById(`alert-${id}`).className = `wh-alert ${cls}`;
+    document.getElementById(`alert-${id}`).style.display = 'block';
+  }
+}
+
+// ─── IMAGE RECOGNITION ───────────────────────────────────────────
+function handleFileSelect(e) {
+  const file = e.target.files[0];
+  if (file) processImage(file);
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('upload-zone').classList.remove('drag');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) processImage(file);
+}
+
+function processImage(file) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const preview = document.getElementById('recog-preview');
+    preview.style.display = 'block';
+    preview.innerHTML = `<img src="${e.target.result}" class="preview-img" alt="Ảnh tải lên">
+      <div class="recipe-loading">AI đang nhận diện sản phẩm...</div>`;
+    setTimeout(() => recognizeWithAI(e.target.result, file), 1500);
+  };
+  reader.readAsDataURL(file);
+}
+
+async function recognizeWithAI(base64, file) {
+  // Bản chạy thử ổn định: mô phỏng nhận diện theo tên file và trả kết quả ngay, không cần API.
+  const preview = document.getElementById('recog-preview');
+  const result = document.getElementById('recog-result');
+  await new Promise(r => setTimeout(r, 700));
+  const lower = (file.name || '').toLowerCase();
+  let info = {name:'Rau củ tươi', category:'rau', description:'Sản phẩm nông nghiệp sạch, tươi ngon. Độ tươi ước tính: 86%.'};
+  if (lower.includes('xoai') || lower.includes('mango')) info = {name:'Xoài', category:'qua', description:'Trái cây tươi, nên bán trong 2-3 ngày để giữ chất lượng.'};
+  if (lower.includes('chuoi') || lower.includes('banana')) info = {name:'Chuối', category:'qua', description:'Chuối chín vừa, phù hợp bán lẻ trong ngày.'};
+  if (lower.includes('gao') || lower.includes('rice')) info = {name:'Gạo lứt', category:'hat', description:'Ngũ cốc khô, có thể bảo quản dài ngày nếu tránh ẩm.'};
+  if (lower.includes('carrot') || lower.includes('ca-rot')) info = {name:'Cà rốt', category:'cu', description:'Củ quả tươi, màu sắc tốt, nên bảo quản mát.'};
+  showRecognitionResult(info, preview, result);
+}
+
+function showRecognitionResult(info, preview, result) {
+  const suppliers = SUPPLIERS[info.category] || SUPPLIERS['rau'];
+  preview.querySelector('.recipe-loading')?.remove();
+  result.style.display = 'block';
+  result.innerHTML = `
+    <div class="recognition-result">
+      <div class="recog-header">
+        🤖 Nhận diện: <strong>${info.name}</strong>
+        <span class="confidence-badge">${suppliers[0].match}% khớp</span>
+      </div>
+      <div style="padding:.75rem 1rem;font-size:.83rem;color:var(--text-mid);border-bottom:1px solid var(--border)">${info.description}</div>
+      <div style="padding:.5rem 1rem;font-size:.8rem;font-weight:600;color:var(--text-mid)">🏪 Nhà cung cấp tương tự được đề xuất:</div>
+      <div class="supplier-list">
+        ${suppliers.map(s => `
+          <div class="supplier-item">
+            <span class="supplier-emoji">${s.emoji}</span>
+            <div class="supplier-info">
+              <div class="supplier-name">${s.name}</div>
+              <div class="supplier-loc">📍 ${s.loc}</div>
+            </div>
+            <div>
+              <div class="supplier-price">${s.price}</div>
+              <div class="confidence-badge">${s.match}%</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+
+// ─── LOGIN & ROLE ────────────────────────────────────────────────
+let USERS = [
+];
+
+function openLogin(){ document.getElementById('login-modal').classList.add('open'); backToRole(); }
+function closeLogin(){ document.getElementById('login-modal').classList.remove('open'); }
+function hideAllAuthBox(){
+  document.getElementById('role-offer').style.display='none';
+  document.getElementById('customer-offer').style.display='none';
+  document.getElementById('login-form').style.display='none';
+  document.getElementById('register-form').style.display='none';
+}
+function clearAuthMessage(){
+  const lm=document.getElementById('login-message');
+  const rm=document.getElementById('register-message');
+  if(lm) lm.textContent='';
+  if(rm) rm.textContent='';
+}
+function backToRole(){
+  selectedLoginRole=null;
+  document.getElementById('auth-title').textContent='Chọn vai trò';
+  hideAllAuthBox();
+  document.getElementById('role-offer').style.display='grid';
+  clearAuthMessage();
+}
+function chooseRole(role){
+  selectedLoginRole=role;
+  hideAllAuthBox();
+  clearAuthMessage();
+  if(role==='admin'){
+    document.getElementById('auth-title').textContent='Đăng nhập Admin';
+    document.getElementById('login-form').style.display='grid';
+  }else if(role==='staff'){
+    document.getElementById('auth-title').textContent='Đăng nhập Nhân viên';
+    document.getElementById('login-form').style.display='grid';
+  }else{
+    document.getElementById('auth-title').textContent='Khách hàng';
+    document.getElementById('customer-offer').style.display='grid';
+  }
+}
+function showAuthForm(type){
+  selectedLoginRole='customer';
+  hideAllAuthBox();
+  clearAuthMessage();
+  if(type==='login'){
+    document.getElementById('auth-title').textContent='Đăng nhập Khách hàng';
+    document.getElementById('login-form').style.display='grid';
+  }else{
+    document.getElementById('auth-title').textContent='Đăng ký Khách hàng';
+    document.getElementById('register-form').style.display='grid';
+  }
+}
+function backToCustomerOffer(){
+  selectedLoginRole='customer';
+  document.getElementById('auth-title').textContent='Khách hàng';
+  hideAllAuthBox();
+  document.getElementById('customer-offer').style.display='grid';
+  clearAuthMessage();
+}
+function togglePassword(cb){ document.getElementById('login-password').type = cb.checked ? 'text' : 'password'; }
+function loadRegisteredCustomers(){
+  try{
+    const saved=JSON.parse(localStorage.getItem('registeredCustomers')||'[]');
+    saved.forEach(u=>{ if(!USERS.some(x=>x.username===u.username)) USERS.push(u); });
+  }catch(e){}
+}
+function saveRegisteredCustomer(user){
+  const saved=JSON.parse(localStorage.getItem('registeredCustomers')||'[]');
+  saved.push(user);
+  localStorage.setItem('registeredCustomers', JSON.stringify(saved));
+}
+function login(){
+  if(USERS.length === 0){
+  const msg = document.getElementById('login-message');
+  msg.style.color = '#ef4444';
+  msg.textContent = '❌ Chưa có tài khoản nào trong hệ thống. Vui lòng đăng ký!';
+  return;
+}
+  loadRegisteredCustomers();
+  const now=Date.now();
+  const msg=document.getElementById('login-message');
+  if(now<lockUntil){ msg.style.color='#ef4444'; msg.textContent='Tài khoản đang bị khóa tạm thời do nhập sai quá nhiều lần.'; return; }
+  const u=document.getElementById('login-username').value.trim();
+  const p=document.getElementById('login-password').value.trim();
+  if(!u||!p){ msg.style.color='#ef4444'; msg.textContent='Vui lòng nhập đầy đủ tài khoản và mật khẩu.'; return; }
+  const found=USERS.find(x=>x.username===u&&x.password===p);
+  if(!found){
+    loginFailCount++;
+    msg.style.color='#ef4444';
+    msg.textContent=`Sai tài khoản hoặc mật khẩu. Lần sai: ${loginFailCount}/5`;
+    if(loginFailCount>=5){ lockUntil=Date.now()+30000; loginFailCount=0; msg.textContent='Sai quá 5 lần. Hệ thống khóa đăng nhập 30 giây.'; }
+    return;
+  }
+  if(selectedLoginRole && found.role!==selectedLoginRole){ msg.style.color='#ef4444'; msg.textContent='Tài khoản không đúng với vai trò đã chọn.'; return; }
+  currentUser={username:found.username, role:found.role, name:found.name};
+  localStorage.setItem('currentUser', JSON.stringify(currentUser));
+  loginFailCount=0;
+  msg.style.color='#16a34a';
+  msg.textContent='Đăng nhập thành công!';
+  applyRoleUI();
+  showToast(`✅ Xin chào ${found.name}`);
+  setTimeout(closeLogin,600);
+}
+function registerCustomer(){
+  loadRegisteredCustomers();
+  const fullname=document.getElementById('reg-fullname').value.trim();
+  const username=document.getElementById('reg-username').value.trim();
+  const password=document.getElementById('reg-password').value.trim();
+  const confirm=document.getElementById('reg-confirm').value.trim();
+  const msg=document.getElementById('register-message');
+  if(!fullname||!username||!password||!confirm){ msg.style.color='#ef4444'; msg.textContent='Vui lòng nhập đầy đủ thông tin đăng ký.'; return; }
+  if(password.length<6){ msg.style.color='#ef4444'; msg.textContent='Mật khẩu phải có ít nhất 6 ký tự.'; return; }
+  if(password!==confirm){ msg.style.color='#ef4444'; msg.textContent='Mật khẩu nhập lại không khớp.'; return; }
+  if(USERS.some(u=>u.username===username)){ msg.style.color='#ef4444'; msg.textContent='Tên đăng nhập đã tồn tại.'; return; }
+  const newUser={username, password, role:'customer', name:fullname};
+  USERS.push(newUser);
+  saveRegisteredCustomer(newUser);
+  msg.style.color='#16a34a';
+  msg.textContent='Đăng ký thành công! Hệ thống chuyển sang đăng nhập.';
+  document.getElementById('login-username').value=username;
+  document.getElementById('login-password').value=password;
+  setTimeout(()=>showAuthForm('login'),800);
+}
+function logout(){
+  currentUser=null;
+  selectedLoginRole=null;
+  localStorage.removeItem('currentUser');
+  applyRoleUI();
+  closeLogin();
+  showTab('shop');
+  showToast('Đã đăng xuất khỏi hệ thống.');
+}
+function hasRole(roles){ return currentUser && roles.includes(currentUser.role); }
+function applyRoleUI(){
+  document.getElementById('user-chip').textContent = currentUser ? currentUser.name : 'Chưa đăng nhập';
+  document.querySelectorAll('[data-role]').forEach(el=>{
+    const roles=el.getAttribute('data-role').split(',');
+    el.classList.toggle('role-hidden', !hasRole(roles));
+  });
+}
+
+// ─── SMART DASHBOARD ─────────────────────────────────────────────
+function daysUntil(dateStr){
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const d = new Date(dateStr + 'T00:00:00');
+  return Math.ceil((d - today) / (1000*60*60*24));
+}
+
+function getSmartStatus(p){
+  const daily = Math.max(1, p.sales7d / 7);
+  const daysLeftStock = Math.round(p.stock / daily);
+  const expireLeft = daysUntil(p.expireDate);
+  let level = 'ok';
+  let messages = [];
+
+  if (p.stock <= p.min_stock || daysLeftStock <= 3) {
+    level = 'danger';
+    const suggest = Math.max(5, Math.ceil((daily * 7 + p.min_stock) - p.stock));
+    messages.push(`Cần nhập thêm khoảng ${suggest} ${p.unit} trong tuần này.`);
+  }
+  if (p.stock >= p.max_stock * 0.85) {
+    level = level === 'danger' ? 'danger' : 'warn';
+    messages.push(`Tồn kho cao, nên tạo khuyến mãi giảm 5-10%.`);
+  }
+  if (expireLeft <= 3) {
+    level = 'danger';
+    messages.push(`Sắp hết hạn sau ${expireLeft} ngày, ưu tiên bán trước hoặc giảm giá.`);
+  } else if (expireLeft <= 7) {
+    level = level === 'danger' ? 'danger' : 'warn';
+    messages.push(`Còn ${expireLeft} ngày đến hạn, cần theo dõi.`);
+  }
+  if (!messages.length) messages.push('Tồn kho ổn định, chưa cần xử lý.');
+  return {level, daily, daysLeftStock, expireLeft, messages};
+}
+
+function renderSmartDashboard(){
+  const alerts = PRODUCTS.map(p => ({p, s:getSmartStatus(p)}));
+  const danger = alerts.filter(x => x.s.level === 'danger').length;
+  const warn = alerts.filter(x => x.s.level === 'warn').length;
+  const lowStock = alerts.filter(x => x.p.stock <= x.p.min_stock).length;
+  const nearExpire = alerts.filter(x => x.s.expireLeft <= 7).length;
+
+  document.getElementById('smart-summary').innerHTML = `
+    <div class="smart-card"><h3>🚨 Cảnh báo gấp</h3><div class="smart-number">${danger}</div><div class="smart-small">Sản phẩm cần xử lý ngay</div></div>
+    <div class="smart-card"><h3>⚠️ Cần theo dõi</h3><div class="smart-number">${warn}</div><div class="smart-small">Tồn cao hoặc gần hạn</div></div>
+    <div class="smart-card"><h3>📉 Tồn thấp</h3><div class="smart-number">${lowStock}</div><div class="smart-small">Có nguy cơ thiếu hàng</div></div>
+    <div class="smart-card"><h3>⏰ Gần hết hạn</h3><div class="smart-number">${nearExpire}</div><div class="smart-small">Cần ưu tiên bán trước</div></div>
+  `;
+
+  document.getElementById('smart-alerts').innerHTML = alerts
+    .sort((a,b) => ({danger:0,warn:1,ok:2}[a.s.level] - {danger:0,warn:1,ok:2}[b.s.level]))
+    .map(({p,s}) => `
+      <div class="alert-item ${s.level}">
+        <strong>${p.emoji} ${p.name}</strong> — Tồn: <strong>${p.stock} ${p.unit}</strong>, bán TB: <strong>${s.daily.toFixed(1)} ${p.unit}/ngày</strong>, hạn: <strong>${p.expireDate}</strong><br>
+        🧠 ${s.messages.join(' ')}
+      </div>
+    `).join('');
+}
+
+function smartCartAdvice(products){
+  const totalCal = products.reduce((sum,p)=>sum+p.calories,0);
+  const hasVeg = products.some(p=>p.cat === 'rau');
+  const hasFruit = products.some(p=>p.cat === 'qua');
+  if (totalCal > 250) return 'Giỏ hàng có nhiều thực phẩm giàu năng lượng, phù hợp người cần tăng cân hoặc vận động nhiều.';
+  if (hasVeg && hasFruit) return 'Giỏ hàng cân bằng giữa rau và trái cây, phù hợp chế độ ăn lành mạnh.';
+  if (!hasVeg) return 'Nên thêm rau xanh để tăng chất xơ và vitamin.';
+  return 'Giỏ hàng khá lành mạnh, có thể bổ sung thêm ngũ cốc hoặc đậu để đủ năng lượng.';
+}
+
+// ─── UTILS ───────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+document.getElementById('product-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+document.getElementById('login-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeLogin();
+});
+</script>
+</body>
+</html>

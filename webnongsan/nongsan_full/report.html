@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Báo cáo kiểm thử tự động - Thực Phẩm Việt</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; background:#f4f6f8; color:#1f2937; margin:0; padding:2rem; }
+  h1 { margin-bottom:.2rem; }
+  .meta { color:#6b7280; margin-bottom:2rem; }
+  .block { background:#fff; border-radius:12px; padding:1.5rem 1.75rem; margin-bottom:2rem; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  h2 { margin-top:0; }
+  .muted { color:#6b7280; font-size:.92rem; }
+  .warn { color:#b45309; font-weight:600; }
+  .summary { display:flex; gap:.6rem; margin:1rem 0 1.2rem; flex-wrap:wrap; }
+  .chip { padding:.35rem .9rem; border-radius:999px; font-weight:600; font-size:.85rem; }
+  .chip.total { background:#e5e7eb; color:#374151; }
+  .chip.pass { background:#dcfce7; color:#16a34a; }
+  .chip.fail { background:#fee2e2; color:#dc2626; }
+  .chip.skip { background:#fef3c7; color:#92400e; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th, td { text-align:left; padding:.6rem .7rem; border-bottom:1px solid #e5e7eb; vertical-align:top; }
+  th { background:#f9fafb; font-weight:600; }
+  code { font-size:.78rem; color:#6b7280; }
+  .explain { background:#fff7ed; border-left:3px solid #f97316; padding:.5rem .7rem; border-radius:4px; white-space:pre-wrap; font-size:.85rem; }
+</style>
+</head>
+<body>
+  <h1>📋 Báo cáo kiểm thử tự động — Website Thực Phẩm Việt</h1>
+  <div class="meta">Thời gian tạo báo cáo: 14:14 05/10/2026</div>
+  
+    <section class="block">
+      <h2>📡 Phần 1 — Kiểm thử API (Unit Test + Integration Test)</h2>
+      <p class="muted">Tự động hoá bằng pytest, gọi thẳng các endpoint Flask (POST/GET /api/...) để kiểm tra logic xử lý, ràng buộc dữ liệu và phân quyền ở tầng back-end.</p>
+      <div class="summary">
+        <div class="chip total">Tổng: 28</div>
+        <div class="chip pass">Pass: 23</div>
+        <div class="chip fail">Fail: 5</div>
+        <div class="chip skip">Skip: 0</div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Test case</th><th>Kết quả</th><th>Thời gian</th><th>Giải thích</th></tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td><code>tests.test_checkout</code><br><b>test_UT12_checkout_empty_cart</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_checkout</code><br><b>test_UT13_checkout_valid_order</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_checkout</code><br><b>test_IT06_checkout_reduces_stock_and_creates_order_items</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_checkout</code><br><b>test_IT06_checkout_rejects_when_insufficient_stock</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_login</code><br><b>test_UT06_login_valid_admin</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.29s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_login</code><br><b>test_UT07_login_wrong_password</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.29s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_login</code><br><b>test_IT01_login_history_recorded_on_success</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.29s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_login</code><br><b>test_IT01_login_history_recorded_on_failure</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.29s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_register</code><br><b>test_UT01_register_valid</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.29s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_register</code><br><b>test_UT02_register_missing_fullname</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_register</code><br><b>test_UT03_register_username_below_min_length</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_register</code><br><b>test_UT04_register_password_below_min_length</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_register</code><br><b>test_UT05_register_duplicate_username</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.31s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_search_products</code><br><b>test_UT08_search_by_keyword</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_search_products</code><br><b>test_IT03_shop_list_shows_only_active_products</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_search_products</code><br><b>test_IT04_search_filter_by_price_range</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_search_products</code><br><b>test_IT04_search_filter_by_category</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_security_and_edge_cases</code><br><b>test_SEC01_customer_list_requires_admin</b></td>
+          <td style="text-align:center">
+            <span style="background:#fee2e2;color:#dc2626;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">❌ FAIL</span>
+          </td>
+          <td style="text-align:right">0.29s</td>
+          <td><div class='explain'>AssertionError: LỖI BẢO MẬT: /api/customers trả về dữ liệu khách hàng (SĐT, email, địa chỉ) cho người gọi chưa đăng nhập / không có quyền.
+assert not True</div></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_security_and_edge_cases</code><br><b>test_SEC02_staff_list_requires_admin</b></td>
+          <td style="text-align:center">
+            <span style="background:#fee2e2;color:#dc2626;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">❌ FAIL</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><div class='explain'>AssertionError: LỖI BẢO MẬT: /api/staff trả HTTP 200 và dữ liệu nhân viên cho request không có quyền admin (API hiện không chặn).
+assert 200 in (401, 403)
+ +  where 200 = &lt;WrapperTestResponse streamed [200 OK]&gt;.status_code</div></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_security_and_edge_cases</code><br><b>test_SEC03_login_history_requires_admin</b></td>
+          <td style="text-align:center">
+            <span style="background:#fee2e2;color:#dc2626;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">❌ FAIL</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><div class='explain'>AssertionError: LỖI BẢO MẬT: /api/login-history trả HTTP 200 và lộ IP/lịch sử đăng nhập của toàn hệ thống cho bất kỳ ai gọi tới.
+assert 200 in (401, 403)
+ +  where 200 = &lt;WrapperTestResponse streamed [200 OK]&gt;.status_code</div></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_security_and_edge_cases</code><br><b>test_SEC04_admin_username_in_body_is_not_real_authentication</b></td>
+          <td style="text-align:center">
+            <span style="background:#fee2e2;color:#dc2626;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">❌ FAIL</span>
+          </td>
+          <td style="text-align:right">0.29s</td>
+          <td><div class='explain'>AssertionError: LỖI BẢO MẬT: tạo được tài khoản nhân viên chỉ bằng cách đoán đúng username admin, không cần mật khẩu admin (API không xác thực phiên đăng nhập thật, chỉ tin vào trường admin_username do client gửi lên).
+assert True is False</div></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_security_and_edge_cases</code><br><b>test_EDGE01_warehouse_non_numeric_quantity_should_not_crash</b></td>
+          <td style="text-align:center">
+            <span style="background:#fee2e2;color:#dc2626;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">❌ FAIL</span>
+          </td>
+          <td style="text-align:right">0.15s</td>
+          <td><div class='explain'>ValueError: could not convert string to float: &#x27;abc&#x27;</div></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_security_and_edge_cases</code><br><b>test_EDGE02_checkout_non_numeric_product_id_should_not_crash</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_security_and_edge_cases</code><br><b>test_EDGE03_warehouse_negative_quantity_rejected</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_warhouse</code><br><b>test_UT09_warehouse_import_valid</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_warhouse</code><br><b>test_UT10_warehouse_import_exceeds_max_stock</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_warhouse</code><br><b>test_UT11_warehouse_export_exceeds_current_stock</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests.test_warhouse</code><br><b>test_IT05_warehouse_log_records_old_and_new_stock</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">0.16s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </section>
+  
+    <section class="block">
+      <h2>🖥️ Phần 2 — Kiểm thử giao diện (System Test - UI/Selenium)</h2>
+      <p class="muted">Tự động hoá bằng Selenium, điều khiển trình duyệt Chrome thật, thao tác y hệt người dùng (gõ chữ, bấm nút) trên giao diện website thật.</p>
+      <div class="summary">
+        <div class="chip total">Tổng: 6</div>
+        <div class="chip pass">Pass: 5</div>
+        <div class="chip fail">Fail: 1</div>
+        <div class="chip skip">Skip: 0</div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Test case</th><th>Kết quả</th><th>Thời gian</th><th>Giải thích</th></tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td><code>tests_ui.test_ui_flows</code><br><b>test_ST01_homepage_loads</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">4.44s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests_ui.test_ui_flows</code><br><b>test_ST02_login_valid_admin</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">5.50s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests_ui.test_ui_flows</code><br><b>test_ST03_login_wrong_password</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">5.35s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests_ui.test_ui_flows</code><br><b>test_ST04_register_new_customer</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">5.99s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests_ui.test_ui_flows</code><br><b>test_ST05_search_product</b></td>
+          <td style="text-align:center">
+            <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">✅ PASS</span>
+          </td>
+          <td style="text-align:right">4.86s</td>
+          <td><span class='muted'>—</span></td>
+        </tr>
+        <tr>
+          <td><code>tests_ui.test_ui_flows</code><br><b>test_ST_SEC01_forged_admin_role_grants_customer_data_access</b></td>
+          <td style="text-align:center">
+            <span style="background:#fee2e2;color:#dc2626;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap">❌ FAIL</span>
+          </td>
+          <td style="text-align:right">6.57s</td>
+          <td><div class='explain'>AssertionError: LỖI BẢO MẬT NGHIÊM TRỌNG: chỉ cần tự ghi localStorage.currentUser = {role:&#x27;admin&#x27;} (không cần đăng nhập thật, không cần mật khẩu), giao diện đã cho vào tab &#x27;Tìm khách hàng&#x27; và hiển thị dữ liệu khách hàng thật (SĐT, địa chỉ, tổng chi tiêu).
+assert &#x27;customer-card&#x27; not in &#x27;\n      &lt;di...      &lt;/div&gt;&#x27;
+  
+  &#x27;customer-card&#x27; is contained here:
+    
+          &lt;div class=&quot;customer-card&quot;&gt;
+  ?                   +++++++++++++
+            &lt;div class=&quot;customer-avatar&quot;&gt;N&lt;/div&gt;
+            &lt;div class=&quot;customer-info&quot;&gt;...
+  
+  ...Full output truncated (16 lines hidden), use &#x27;-vv&#x27; to show</div></td>
+        </tr>
+        </tbody>
+      </table>
+    </section>
+</body>
+</html>
